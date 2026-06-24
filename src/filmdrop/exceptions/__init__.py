@@ -1,0 +1,2 @@
+class FilmDropError(Exception):
+    pass

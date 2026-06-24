@@ -1,0 +1,7 @@
+# Snyk (https://snyk.io) policy file
+version: v1.25.0
+exclude:
+  code:
+    # snyk incorrectly flagging this as dangerous; it's docs build only used in
+    # cicd, so shouldn't be worrisome
+    - scripts/gen_openapi_docs.py

@@ -1,0 +1,121 @@
+[project]
+name = 'filmdrop.api'
+description = 'An API for Element 84 FilmDrop'
+readme = 'README.md'
+authors = [
+    {name = "Jarrett Keifer", email = "jkeifer0@element84.com"},
+]
+license = {text = "Apache-2.0"}
+requires-python = '>=3.14.0'
+dynamic = [
+    'version',
+]
+dependencies = [
+    "cirrus-geo[cli]>=2.0.0",
+    "fastapi>=0.116.1",
+    "jsonpath-ng>=1.7.0",
+    "pydantic>=2.12.0",
+    "pydantic-extra-types>=2.10.6",
+    "pydantic-settings>=2.10.1",
+]
+
+[project.urls]
+Repository = 'https://github.com/Element84/filmdrop-api'
+
+[project.optional-dependencies]
+docker = [
+    "uvicorn>=0.35.0",
+]
+
+[build-system]
+requires = [
+    "hatchling",
+    "hatch-vcs",
+]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+source = "vcs"
+
+[tool.hatch.build.hooks.vcs]
+version-file = "src/filmdrop/api/__version__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/filmdrop"]
+
+[tool.ruff.format]
+quote-style = 'single'
+
+[tool.ruff.lint]
+# https://docs.astral.sh/ruff/rules/
+select = [
+    'B',
+    'BLE',
+    'C4',
+    'C90',
+    'COM',
+    'DTZ',
+    'E',
+    'ERA',
+    'F',
+    'FA',
+    'G',
+    'I',
+    'INP',
+    'N',
+    'NPY',
+    'PT',
+    'PTH',
+    'RET',
+    'RUF',
+    'S',
+    'SIM',
+    'T20',
+    'UP',
+    'W',
+
+]
+exclude = ['docs/**/*']
+
+[tool.ruff.lint.per-file-ignores]
+'__init__.py' = ['E402']
+'tests/**/*' = ['T201', 'S101', 'E501']
+
+[tool.ruff.lint.isort]
+lines-between-types = 1
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = [
+    "fastapi.Depends",
+]
+
+[tool.mypy]
+disable_error_code = ['prop-decorator']
+ignore_missing_imports = true
+scripts_are_modules = true
+
+[tool.pytest.ini_options]
+asyncio_default_fixture_loop_scope = 'function'
+addopts = [
+    "--cov=filmdrop",
+    "--import-mode=importlib",
+]
+testpaths = 'tests'
+
+[tool.coverage.report]
+show_missing = true
+skip_empty = true
+sort = "Cover"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.1",
+    "mypy>=1.18.1",
+    "pre-commit>=4.3.0",
+    "pre-commit-hooks>=6.0.0",
+    "pytest>=8.4.2",
+    "pytest-asyncio>=1.1.0",
+    "pytest-cov>=7.0.0",
+    "ruff>=0.13.0",
+    "uvicorn>=0.35.0",
+]
